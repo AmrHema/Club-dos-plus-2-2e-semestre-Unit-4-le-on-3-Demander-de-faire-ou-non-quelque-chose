@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAVO! en français</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --accent-color: #2a9d8f; /* لون تمييز مريح للعين */
+            --header-gradient: linear-gradient(135deg, #264653, #2a9d8f);
+            --text-main: #2b2d42;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-hover: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            padding-bottom: 50px;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--header-gradient);
+            color: white;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: right;
+            margin: 50px 0 25px;
+            font-family: 'Cairo', sans-serif;
+            color: #264653;
+            border-right: 5px solid var(--accent-color);
+            padding-right: 15px;
+            font-size: 1.8rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow);
+            border: 1px solid #e1e4e8;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '🔊';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1rem;
+            opacity: 0.2;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-color);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .fr-word {
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .ar-word {
+            font-family: 'Cairo', sans-serif;
+            color: #6c757d;
+            font-size: 1.1rem;
+            direction: rtl;
+        }
+
+        /* تحسينات للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .section-title { font-size: 1.5rem; }
+            .grid-container { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .grid-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>BRAVO! en français</h1>
+ <p>Club @dos plus 2 - 2e semestre -Unité 4 - leçon 3 - Demander de faire (ou non) quelque chose</p>
+</header>
+
+<div class="container" id="app">
+    </div>
+
+<script>
+    // البيانات المستخرجة من الصور المرفقة
+    const vocabularyData = [
+        {
+            title: "1. Noms masculins - أسماء مذكرة",
+            words: [
+                { fr: "un magazine", ar: "مجلة" },
+                { fr: "un contrôle", ar: "امتحان / اختبار" },
+                { fr: "un entraînement", ar: "تدريب" },
+                { fr: "un conseil", ar: "نصيحة" },
+                { fr: "un ordre", ar: "أمر" },
+                { fr: "un directeur", ar: "مدير" },
+                { fr: "un devoir", ar: "واجب" },
+                { fr: "un avion", ar: "طائرة" },
+                { fr: "un aéroport", ar: "مطار" },
+                { fr: "un parc", ar: "متنزه عام" },
+                { fr: "un commandement", ar: "طلب / طلبية" },
+                { fr: "le pain", ar: "الخبز" }
+            ]
+        },
+        {
+            title: "2. Noms féminins - أسماء مؤنثة",
+            words: [
+                { fr: "une chanson", ar: "أغنية" },
+                { fr: "une boîte", ar: "علبة" },
+                { fr: "une pâtisserie", ar: "محل حلواني" },
+                { fr: "une glace", ar: "أيس كريم" },
+                { fr: "une bibliothèque", ar: "مكتبة للقراءة" },
+                { fr: "la lecture", ar: "القراءة" },
+                { fr: "des règles", ar: "قواعد" },
+                { fr: "des recommandations", ar: "توصيات / توجيهات" }
+            ]
+        },
+        {
+            title: "3. Verbes - أفعال",
+            words: [
+                { fr: "appeler", ar: "يتصل / ينادي" },
+                { fr: "arriver", ar: "يصل" },
+                { fr: "nager", ar: "يسبح / يعوم" },
+                { fr: "oublier", ar: "ينسى" },
+                { fr: "respecter", ar: "يحترم" },
+                { fr: "commencer", ar: "يبدأ" },
+                { fr: "entrer", ar: "يدخل" },
+                { fr: "rentrer", ar: "يعود" },
+                { fr: "raconter", ar: "يحكي" },
+                { fr: "chercher", ar: "يبحث عن" },
+                { fr: "conseiller", ar: "ينصح" },
+                { fr: "se baigner", ar: "يستحم" },
+                { fr: "partir", ar: "يرحل" },
+                { fr: "devoir", ar: "يجب" },
+                { fr: "apprendre", ar: "يتعلم" }
+            ]
+        },
+        {
+            title: "4. Adj., adv., prép. et expressions - صفات وظروف وتعبيرات",
+            words: [
+                { fr: "sévère", ar: "قاسٍ (شديد)" },
+                { fr: "sportif", ar: "رياضي" },
+                { fr: "sportive", ar: "رياضية" },
+                { fr: "content", ar: "مسرور" },
+                { fr: "sans", ar: "بدون" },
+                { fr: "ensemble", ar: "معاً / سوياً" },
+                { fr: "même", ar: "نفس / ذات / حتى" },
+                { fr: "à l'heure", ar: "في الميعاد" },
+                { fr: "avoir faim", ar: "يشعر بالجوع" },
+                { fr: "avoir besoin de", ar: "في حاجة إلى..." },
+                { fr: "arriver en rollers", ar: "يصل بحذاء التزلج" },
+                { fr: "faire les magasins", ar: "يتسوق" },
+                { fr: "faire des recommandations à", ar: "يعطي توصيات لـ..." },
+                { fr: "faire du skate", ar: "التزلج على لوح بعجل" },
+                { fr: "Quel désordre !", ar: "يا لها من فوضى!" },
+                { fr: "des actions récentes", ar: "أحداث وقعت منذ فترة وجيزة" }
+            ]
+        }
+    ];
+
+    const appContainer = document.getElementById('app');
+
+    // وظيفة النطق الصوتي المتقدمة
+    function speakWord(text) {
+        // إلغاء أي نطق جاري حالياً
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'fr-FR';
+        utterance.rate = 0.8; // سرعة هادئة للتعلم
+
+        // اختيار أفضل صوت فرنسي متاح في النظام
+        const voices = window.speechSynthesis.getVoices();
+        const frenchVoice = voices.find(voice => voice.lang === 'fr-FR' || voice.lang.includes('fr'));
+        
+        if (frenchVoice) {
+            utterance.voice = frenchVoice;
+        }
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // بناء الواجهة برمجياً
+    vocabularyData.forEach(section => {
+        // إضافة عنوان القسم
+        const titleElement = document.createElement('h2');
+        titleElement.className = 'section-title';
+        titleElement.innerText = section.title;
+        appContainer.appendChild(titleElement);
+
+        // إنشاء حاوية الشبكة
+        const grid = document.createElement('div');
+        grid.className = 'grid-container';
+
+        // إضافة البطاقات
+        section.words.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.setAttribute('role', 'button');
+            card.onclick = () => speakWord(item.fr);
+            
+            card.innerHTML = `
+                <div class="fr-word">${item.fr}</div>
+                <div class="ar-word">${item.ar}</div>
+            `;
+            grid.appendChild(card);
+        });
+
+        appContainer.appendChild(grid);
+    });
+
+    // التأكد من تحميل الأصوات في بعض المتصفحات
+    window.speechSynthesis.onvoiceschanged = () => {
+        console.log("Speech voices loaded and ready.");
+    };
+</script>
+
+</body>
+</html>
